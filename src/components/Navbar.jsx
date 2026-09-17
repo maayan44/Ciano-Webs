@@ -41,15 +41,29 @@ const Navbar = () => {
 
   const navStyle = {
     position: 'fixed',
-    top: 0,
+    // Extend the box up into the iOS status-bar safe area and pad the
+    // content back down by the same amount, so the nav's own background
+    // (not page content) sits behind the translucent status bar on iPhone
+    // Safari. env() resolves to 0 everywhere else, so this is a no-op
+    // outside Safari/iOS.
+    top: 'calc(-1 * env(safe-area-inset-top, 0px))',
     left: 0,
     right: 0,
     zIndex: 100,
     padding: '1.25rem 0',
+    paddingTop: 'calc(1.25rem + env(safe-area-inset-top, 0px))',
     borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
     background: scrolled ? 'rgba(10,10,10,0.95)' : 'transparent',
     backdropFilter: scrolled ? 'blur(12px)' : 'none',
+    WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
     transition: 'background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease',
+    // Safari (esp. iOS) can leave a fixed top:0 element briefly mispositioned
+    // relative to the real viewport while its toolbar collapses/expands,
+    // exposing scrolled content in the gap above it. Promoting the nav to its
+    // own compositing layer keeps it pinned through that transition.
+    transform: 'translateZ(0)',
+    WebkitTransform: 'translateZ(0)',
+    willChange: 'transform',
   }
 
   const containerStyle = {
