@@ -81,7 +81,7 @@ function Slide({ project: p, index, current, live }: { project: Project; index: 
         className="slide-copy col-span-5 flex max-h-full flex-col gap-[clamp(10px,1.9vh,20px)] overflow-y-auto py-2 [scrollbar-width:none]"
       >
         <span className="mono-label">
-          {pad(index + 1)} / {total} — {p.kind}
+          {pad(index + 1)} / {total} - {p.kind}
         </span>
         <h3 className="m-0 text-[clamp(40px,min(4.6vw,8.5vh),76px)] leading-[.92] font-semibold tracking-[-0.045em]">{p.name}</h3>
         <p className="accent m-0 text-[clamp(22px,2vw,30px)] leading-[1.1] text-ink/90">{p.oneLiner}</p>

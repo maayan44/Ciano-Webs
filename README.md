@@ -1,8 +1,8 @@
 # ciano.webs
 
-Portfolio of Maayan Marciano (full-stack engineer) and the ciano.webs studio.
+Portfolio of Maayan Marciano, full-stack engineer (ciano.webs).
 Five full-screen scenes inside an inset frame: Opening, Work, The developer,
-Studio, Contact. The Work scene shows each project's **live site** in an
+Services, Contact. The Work scene shows each project's **live site** in an
 angled browser screen.
 
 Live site: https://ciano-webs.vercel.app
@@ -41,7 +41,7 @@ Requires Node 20.19+ or 22.13+.
 
 ## URLs
 
-`#/opening` · `#/work` · `#/work/<slug>` (`norish`, `zaid-peled`, `planet-b`, `le-true`) · `#/developer` · `#/studio` · `#/contact` · `/privacy`
+`#/opening` · `#/work` · `#/work/<slug>` (`norish`, `zaid-peled`, `planet-b`, `le-true`) · `#/developer` · `#/services` · `#/contact` · `/privacy`
 
 ## Adding a project
 

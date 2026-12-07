@@ -6,7 +6,7 @@ import { BottomChrome, TopChrome } from './Chrome'
 import { Opening } from './scenes/Opening'
 import { Work } from './scenes/Work'
 import { Developer } from './scenes/Developer'
-import { Studio } from './scenes/Studio'
+import { Services } from './scenes/Services'
 import { Contact, ContactFooter } from './scenes/Contact'
 
 const WHEEL_LOCK_MS = 1000
@@ -109,7 +109,7 @@ export function Stage() {
       <div className="relative h-full overflow-hidden rounded-[18px] bg-surface shadow-[inset_0_0_0_1px_rgba(255,255,255,.1)]">
         <main>
           <Scene index={0} current={scene}>
-            <Opening tick={tick} />
+            <Opening fill tick={tick} onOpen={(i) => navigate({ scene: 1, slide: i })} />
           </Scene>
           <Scene index={1} current={scene}>
             <Work
@@ -125,7 +125,7 @@ export function Stage() {
             </div>
           </Scene>
           <Scene index={3} current={scene}>
-            <Studio />
+            <Services />
           </Scene>
           <Scene index={4} current={scene}>
             <div data-scroll className="absolute inset-x-0 top-[64px] bottom-[52px] flex flex-col overflow-y-auto [scrollbar-width:thin]">

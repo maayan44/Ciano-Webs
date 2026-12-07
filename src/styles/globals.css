@@ -27,7 +27,6 @@
   --breakpoint-desk: 900px;
 
   --ease-slide: cubic-bezier(0.7, 0, 0.2, 1);
-  --ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
 
 @layer base {
@@ -104,17 +103,8 @@
 .track {
   transition: transform 1s var(--ease-slide);
 }
-.bg-tile {
-  transition: opacity 1.2s ease, transform 3s ease-out;
-}
-.pop {
-  animation: pop 0.6s var(--ease-pop);
-}
-@keyframes pop {
-  from {
-    transform: translateY(24px) scale(0.94);
-    opacity: 0;
-  }
+.cover {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease, filter 0.9s ease;
 }
 .slide-copy > * {
   transition: opacity 0.7s ease 0.25s, transform 0.9s var(--ease-slide) 0.15s;
@@ -129,12 +119,9 @@
   .scene,
   .scene[data-active='true'],
   .track,
-  .bg-tile,
+  .cover,
   .slide-copy > * {
     transition: none !important;
-  }
-  .pop {
-    animation: none !important;
   }
   .slide-copy[data-active='false'] > * {
     transform: none;

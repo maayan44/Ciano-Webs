@@ -3,7 +3,7 @@ import { projects, scenes, type SceneId } from '../content/site'
 
 /**
  * The URL hash is the single source of truth for where the visitor is:
- *   #/opening  #/work  #/work/<project-slug>  #/developer  #/studio  #/contact
+ *   #/opening  #/work  #/work/<project-slug>  #/developer  #/services  #/contact
  * Scene changes push a history entry (so Back works); slide changes replace it.
  */
 

@@ -21,7 +21,7 @@ export const scenes = [
   { id: 'opening', label: 'Opening' },
   { id: 'work', label: 'Work' },
   { id: 'developer', label: 'The developer' },
-  { id: 'studio', label: 'Studio' },
+  { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
@@ -30,24 +30,21 @@ export type SceneId = (typeof scenes)[number]['id']
 /* ── Opening ─────────────────────────────────────────────────────────── */
 
 export const opening = {
-  kicker: 'MAAYAN MARCIANO — FULL-STACK ENGINEER & STUDIO',
-  /**
-   * These are examples of what each product does, not live activity.
-   * Every card is labelled EXAMPLE on screen. Never present them as live.
-   */
-  notes: [
-    { from: 'HIBO · BOOKINGS', msg: 'Table for 2 at 19:00, confirmed.', img: '/shots/hibo.jpg', pos: '50% 30%' },
-    { from: 'NORISH · ADMIN', msg: 'New event published to the site.', img: '/shots/norish.jpg', pos: '50% 50%' },
-    { from: 'ZAIDPELED.COM · VERCEL', msg: 'Deployed to production.', img: '/shots/zaid.jpg', pos: '25% 50%' },
-  ],
+  kicker: 'MAAYAN MARCIANO - FULL-STACK ENGINEER',
+  hint: 'CLICK A COVER TO OPEN IT',
 }
 
 /* ── Work ────────────────────────────────────────────────────────────── */
+
+/** Card colours, shared by the opening covers and the service cards. */
+export type Tone = 'cobalt' | 'paper' | 'glass' | 'ink'
 
 export type Project = {
   slug: string
   kind: string
   name: string
+  /** A few words on what it is, shown under the opening covers. */
+  tagline: string
   oneLiner: string
   highlights: { title: string; detail: string }[]
   role: string
@@ -63,13 +60,17 @@ export type Project = {
   /** Not launched yet: no live site link, and the screen plays `video` instead of an iframe. */
   comingSoon?: boolean
   video?: string
+  /** Its cover in the opening cover flow: colour, and which part of the screenshot shows. */
+  cover: { tone: Tone; pos?: string }
 }
 
 export const projects: Project[] = [
   {
     slug: 'hibo',
+    cover: { tone: 'cobalt', pos: '50% 40%' },
     kind: 'MY PRODUCT · LIVE IN PRODUCTION',
     name: 'Hibo',
+    tagline: 'Reservation platform with a live table map',
     oneLiner: 'A reservation platform with a live, visual table map.',
     highlights: [
       { title: 'Live table map', detail: 'guests pick a seat, updated live for everyone' },
@@ -87,8 +88,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'norish',
+    cover: { tone: 'paper', pos: '50% 50%' },
     kind: 'CLIENT · CULTURAL VENUE',
     name: 'Norish',
+    tagline: 'Cafe, gallery and live music venue',
     oneLiner: 'A cafe, gallery and live-music venue the owner runs with no developer.',
     highlights: [
       { title: 'Owner-run admin', detail: 'events, orders, inventory, members' },
@@ -106,8 +109,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'zaid-peled',
+    cover: { tone: 'ink', pos: '30% 50%' },
     kind: 'CLIENT',
     name: 'Zaid & Peled',
+    tagline: 'Strategic partnerships firm',
     oneLiner: 'Quiet, institutional, and a globe that never stops turning.',
     highlights: [
       { title: 'Hand-built canvas globe', detail: 'with travelling arcs' },
@@ -124,8 +129,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'planet-b',
+    cover: { tone: 'paper', pos: '50% 45%' },
     kind: 'LAB',
     name: 'Planet B',
+    tagline: 'Electronic music community',
     oneLiner: 'A liquid that leans toward your cursor.',
     highlights: [
       { title: 'Live WebGL shader', detail: 'written from scratch in GLSL' },
@@ -144,8 +151,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'le-true',
+    cover: { tone: 'ink' },
     kind: 'CLIENT · COMING SOON',
     name: 'Le True',
+    tagline: 'Designer clothing brand',
     oneLiner: 'Elegant e-commerce via Shopify.',
     highlights: [
       { title: 'Capsule collections', detail: 'limited-edition drops, brought to life' },
@@ -185,20 +194,20 @@ export const developer = {
   ],
 }
 
-/* ── Studio ──────────────────────────────────────────────────────────── */
+/* ── Services ────────────────────────────────────────────────────────── */
 
-export type StudioCard = {
+export type ServiceCard = {
   kicker: string
   title: string
   body?: string
-  tone: 'cobalt' | 'paper' | 'glass' | 'ink'
+  tone: Tone
   /** Starting position in % of the scene, and rotation in degrees. */
   x: number
   y: number
   rot: number
 }
 
-export const studio = {
+export const services = {
   hint: 'DRAG TO EXPLORE · SCROLL TO CONTINUE',
   cards: [
     { kicker: 'SERVICE 01', title: 'Full-stack platforms', body: 'Custom backends, databases and admin panels. Secure, scalable, yours to control.', tone: 'cobalt', x: 6, y: 12, rot: -8 },
@@ -207,7 +216,7 @@ export const studio = {
     { kicker: 'SERVICE 04', title: 'Shopify & e-commerce', body: 'From Shopify boutique stores to custom React shops.', tone: 'paper', x: 76, y: 54, rot: -5 },
     { kicker: 'STACK', title: 'Next.js · NestJS · PostgreSQL · Redis · Socket.IO', tone: 'ink', x: 25, y: 68, rot: 9 },
     { kicker: 'ALSO', title: 'AI agents on the Claude API', tone: 'cobalt', x: 58, y: 70, rot: -3 },
-  ] satisfies StudioCard[],
+  ] satisfies ServiceCard[],
 }
 
 /* ── Contact ─────────────────────────────────────────────────────────── */
