@@ -129,20 +129,20 @@ export const projects: Project[] = [
   {
     slug: 'planet-b',
     cover: { tone: 'paper', pos: '50% 45%' },
-    kind: 'LAB',
+    kind: 'CLIENT',
     name: 'Planet B',
     tagline: 'Electronic music community',
-    oneLiner: 'A liquid that leans toward your cursor.',
+    oneLiner: 'A website for an electronic music community, built to feel like entering another world.',
     highlights: [
-      { title: 'Live WebGL shader', detail: 'written from scratch in GLSL' },
+      { title: 'Live WebGL shader', detail: 'rendered in real time in the browser' },
       { title: 'Reacts to your cursor', detail: 'try it on the screen' },
     ],
     role: 'Concept, design & build',
     stack: 'WebGL · GLSL · React · Framer Motion',
     story:
-      'The generative background I wrote for an electronic music community. The real site runs live in the screen on the right: move your cursor over it.',
+      'A website for an electronic music community. Visitors enter through a gate page into a world of moving visuals and sound, then explore events, meet the community and ask to join. The real site runs live in the screen on the right: move your cursor over it.',
     storyMobile:
-      'The generative background I wrote for an electronic music community. Open the live site and move your cursor or finger over it.',
+      'A website for an electronic music community. Visitors enter through a gate page into a world of moving visuals and sound, then explore events, meet the community and ask to join. Open the live site and move your cursor or finger over it.',
     url: 'https://planetbcom.vercel.app/home',
     domain: 'planetbcom.vercel.app',
     poster: '/shots/planetb.jpg',
