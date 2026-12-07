@@ -1,83 +1,51 @@
-# Ciano Webs
+# ciano.webs
 
-Marketing and portfolio site for Ciano Webs, a custom web development
-studio. Built as a single page React application with a dedicated
-route for the privacy policy.
+Portfolio of Maayan Marciano (full-stack engineer) and the ciano.webs studio.
+Five full-screen scenes inside an inset frame: Opening, Work, The developer,
+Studio, Contact. The Work scene shows each project's **live site** in an
+angled browser screen.
 
 Live site: https://ciano-webs.vercel.app
 
-## Tech stack
+## Stack
 
-- React 19
-- Vite 8
-- React Router 7
-- EmailJS (contact form delivery, no custom backend)
-- Plain CSS with design tokens (no CSS framework)
+React 19 · Vite 8 · TypeScript · Tailwind CSS v4 · self-hosted fonts (`@fontsource`) · EmailJS for the contact form. No router: the scenes use URL hashes and `/privacy` is a path check in `App.tsx`.
 
-## Getting started
+## Scripts
 
-Requires Node 20.19 or newer (or Node 22.13+), matching the engine
-requirement of the Vite version used here.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` | Typecheck, then build into `dist` |
+| `npm run preview` | Serve the build locally |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc` only |
 
-```bash
-npm install
-npm run dev
-```
+Requires Node 20.19+ or 22.13+.
 
-The dev server starts on the default Vite port and supports hot
-module reloading.
+## Where things live
 
-## Available scripts
+| What | Where |
+|---|---|
+| All copy (projects, skills, services, privacy text, EmailJS ids) | `src/content/site.ts` |
+| Design tokens, glass, motion, reduced-motion rules | `src/styles/globals.css` (and `UI.md`) |
+| Scene engine: hash routes, wheel / keys / swipe; the opening cycle (`useOpeningCycle.ts`) | `src/hooks/useRoute.ts`, `src/components/Stage.tsx` |
+| Desktop vs. mobile switch (900px wide and 600px tall) | `src/hooks/useMediaQuery.ts`, `src/App.tsx` |
+| Corner chrome (logo, key capsule, tagline, scene capsule ◂ 01/05 ▸) | `src/components/Chrome.tsx` |
+| Live project screen (scaled iframe and poster) | `src/components/LiveScreen.tsx` |
+| Scenes | `src/components/scenes/*.tsx` |
+| Mobile page (vertical scroll, screenshots, no iframes) | `src/components/Flow.tsx` |
+| Privacy page | `src/pages/Privacy.tsx` |
+| Project screenshots (posters and mobile images, 1568×751) and the Le True preview video | `public/shots/` |
+| Security headers, CSP (`frame-src` lists the framed sites) | `vercel.json` |
 
-| Command           | What it does                                     |
-|--------------------|---------------------------------------------------|
-| `npm run dev`      | Starts the local development server                |
-| `npm run build`    | Builds the production bundle into `dist`            |
-| `npm run preview`  | Serves the production build locally for a check     |
-| `npm run lint`     | Runs ESLint across the project                      |
+## URLs
 
-## Project structure
+`#/opening` · `#/work` · `#/work/<slug>` (`norish`, `zaid-peled`, `planet-b`, `le-true`) · `#/developer` · `#/studio` · `#/contact` · `/privacy`
 
-```
-src/
-  components/     Page sections and route components
-  hooks/          Reusable custom hooks (typewriter, custom cursor)
-  data/           Static data, currently the portfolio project list
-  styles/         Global stylesheet and design tokens
-```
+## Adding a project
 
-Each component in `src/components` is documented at the top of its
-file with a short description of what it renders and why, so start
-there when exploring the codebase.
-
-## Environment and third party services
-
-The contact form uses EmailJS to deliver messages without a custom
-backend. The service ID, template ID, and public key used in
-`Contact.jsx` are public facing values meant for client side code,
-so they are not treated as secrets and are not stored in an `.env`
-file.
-
-## Content security policy
-
-`vercel.json` defines a strict Content Security Policy for the
-deployed site. If a new portfolio project is added to
-`src/data/projects.js`, its domain must also be added to the
-`frame-src` directive in `vercel.json`, otherwise the embedded live
-preview iframe on the Portfolio section will be blocked by the
-browser.
-
-## Accessibility
-
-The project follows several accessibility practices throughout:
-a skip link on the main page, `aria-label` and `aria-live` usage on
-interactive elements and form feedback, `aria-hidden` on purely
-decorative elements, and visible focus states for keyboard users.
-When adding new interactive UI, follow the same patterns already
-present in the existing components.
-
-## Deployment
-
-The project deploys to Vercel. `vercel.json` handles client side
-route rewrites for React Router and defines the security headers
-sent with every response.
+1. Add an entry to `projects` in `src/content/site.ts` and a 1568×751 screenshot in `public/shots/`.
+2. Add its origin to `frame-src` in `vercel.json`.
+3. Make sure the site allows being framed: no `X-Frame-Options: DENY`, and if it sends `frame-ancestors`, include `https://ciano-webs.vercel.app`.
+   Check with `curl -sI <url> | grep -i -E "frame|content-security"`.

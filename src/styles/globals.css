@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@import '@fontsource/figtree/latin-400.css';
+@import '@fontsource/figtree/latin-500.css';
+@import '@fontsource/figtree/latin-600.css';
+@import '@fontsource/dm-mono/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
+
+/* ── Tokens (see UI.md) ─────────────────────────────────────────────── */
+@theme {
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-logo: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-page: #000;
+  --color-surface: #070707;
+  --color-ink: #f4f4f2;
+  --color-cobalt: #4053ff;
+  --color-paper: #f1eee6;
+  --color-live: #8cf0b4;
+  --color-capsule: rgba(40, 40, 42, 0.85);
+  --color-screen: #1b1b1e;
+  --color-coal: #161618;
+
+  --breakpoint-desk: 900px;
+
+  --ease-slide: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-cobalt);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Glass: the one translucent surface. Safari needs the -webkit- prefix. */
+@utility glass {
+  background: rgba(58, 58, 62, 0.55);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+
+@layer components {
+  .glass-pill {
+    @apply glass inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-sans text-sm font-medium text-ink transition-colors;
+  }
+  .glass-pill:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .light-pill {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 font-sans text-[15px] font-semibold text-surface transition-transform;
+  }
+  .light-pill:hover {
+    transform: translateY(-1px);
+  }
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.66);
+  }
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .logo {
+    font-family: var(--font-logo);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────── */
+.scene {
+  transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+}
+.scene[data-active='true'] {
+  transition: opacity 0.9s ease, visibility 0s;
+}
+.track {
+  transition: transform 1s var(--ease-slide);
+}
+.bg-tile {
+  transition: opacity 1.2s ease, transform 3s ease-out;
+}
+.pop {
+  animation: pop 0.6s var(--ease-pop);
+}
+@keyframes pop {
+  from {
+    transform: translateY(24px) scale(0.94);
+    opacity: 0;
+  }
+}
+.slide-copy > * {
+  transition: opacity 0.7s ease 0.25s, transform 0.9s var(--ease-slide) 0.15s;
+}
+.slide-copy[data-active='false'] > * {
+  opacity: 0;
+  transform: translateX(24px);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene[data-active='true'],
+  .track,
+  .bg-tile,
+  .slide-copy > * {
+    transition: none !important;
+  }
+  .pop {
+    animation: none !important;
+  }
+  .slide-copy[data-active='false'] > * {
+    transform: none;
+  }
+}
