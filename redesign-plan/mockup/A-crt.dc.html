@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A — CRT Channel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=JetBrains+Mono:wght@700&amp;display=swap">
+<style>
+body{margin:0;background:#070707}
+a{color:#ECE9E1;text-decoration:none}a:hover{color:#fff}
+.hud{text-shadow:.7px 0 rgba(255,60,60,.45),-.7px 0 rgba(60,190,255,.45)}
+.scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);animation:flick 4s steps(2) infinite}
+@keyframes flick{50%{opacity:.75}}
+.cover{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.track{transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.iri{background:conic-gradient(from 0deg,#E8CAD9,#BDB8E8,#8FA6E3,#94A8E6,#94D9D4,#CC8FC7,#F2EDE8,#E8CAD9);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hb:hover{background:rgba(236,233,225,.12)}
+@media (prefers-reduced-motion: reduce){.scan,.iri{animation:none}.cover,.track{transition:none}}
+</style>
+</helmet>
+<div tabindex="0" onKeyDown="{{onKey}}" onWheel="{{onWheel}}" onPointerMove="{{onMove}}" style="position: relative; height: 100vh; min-height: 720px; background: #070707; overflow: hidden; font-family: 'IBM Plex Mono', monospace; color: #ECE9E1; outline: none">
+
+<div style="position: absolute; inset: 22px; border-radius: 56px / 48px; overflow: hidden; filter: {{screenFilter}}; transition: filter .6s; background: radial-gradient(ellipse at 50% 45%, #2B2B29 0%, #1B1B1A 55%, #0F0F0E 100%); box-shadow: inset 0 0 140px rgba(0,0,0,.95), inset 0 0 0 2px #000, 0 0 0 10px #111, 0 30px 80px rgba(0,0,0,.8)">
+
+
+<div aria-hidden="true" style="position: absolute; top: -10%; right: 14%; width: 26%; height: 70%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.05) 40%, rgba(255,255,255,0)); transform: skewX(-12deg); pointer-events: none"></div>
+
+<header class="hud" style="position: absolute; top: 40px; left: 64px; right: 64px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; font-size: 13px; letter-spacing: .02em; z-index: 3">
+<button onClick="{{goHome}}" style="all: unset; cursor: pointer; justify-self: start; padding: 6px 0">■ HOME</button>
+<span style="padding: 6px 0">{{timecode}}</span>
+<div style="justify-self: center; text-align: center">
+<div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: #F6F5EE">ciano.webs</div>
+<div style="display: flex; justify-content: space-between; gap: 40px; margin-top: 4px; font-size: 10px; color: rgba(236,233,225,.6)"><span>CH.</span><span>{{channelLabel}}</span></div>
+</div>
+<button onClick="{{goWork}}" style="all: unset; cursor: pointer; justify-self: end; padding: 6px 0">WORK</button>
+<div style="justify-self: end; display: flex; gap: 40px"><button onClick="{{goStudio}}" style="all: unset; cursor: pointer; padding: 6px 0">PROFILE</button><a href="https://wa.me/972509127255" style="padding: 6px 0">CONTACT</a></div>
+</header>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; perspective: 1700px; z-index: 2">
+<sc-for list="{{covers}}" as="c" hint-placeholder-count="4">
+<button class="cover" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="all: unset; cursor: pointer; position: absolute; left: 50%; top: 50%; width: 250px; height: 372px; margin: -228px 0 0 -125px; transform: {{c.transform}}; filter: {{c.filter}}; z-index: {{c.z}}">
+<div style="width: 100%; height: 100%; box-sizing: border-box; background: {{c.bg}}; color: {{c.ink}}; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px rgba(0,0,0,.7), inset 0 0 40px rgba(0,0,0,.45)">
+<div style="display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .1em; border-bottom: 1px solid currentColor; padding-bottom: 6px"><span>CW · TAPE {{c.no}}</span><span>{{c.kind}}</span></div>
+<div style="flex: 1; overflow: hidden; position: relative; border: 1px solid currentColor">
+<sc-if value="{{c.isImg}}" hint-placeholder-val="{{ true }}"><img src="{{c.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: {{c.pos}}; filter: contrast(1.1) saturate(.85)"></sc-if>
+<sc-if value="{{c.isIri}}" hint-placeholder-val="{{ false }}"><div class="iri" style="position: absolute; inset: -60%"></div></sc-if>
+</div>
+<div style="font-family: 'Instrument Serif', serif; font-size: 58px; line-height: .82; letter-spacing: -0.02em; text-transform: uppercase; transform: scaleY(1.25); transform-origin: bottom; margin-top: 10px">{{c.title}}</div>
+<div style="display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .1em"><span>{{c.year}}</span><span>◎ PLAY</span></div>
+</div>
+</button>
+</sc-for>
+</div>
+<div class="hud" style="position: absolute; left: 50%; bottom: 82px; transform: translateX(-50%); width: 420px; text-align: center; z-index: 3">
+<div style="font-size: 12px; color: rgba(236,233,225,.62)">{{active.title}}</div>
+<div style="font-size: 13px; line-height: 1.35; margin-top: 8px; text-transform: uppercase">{{active.line}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWork}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 130px 0 120px; overflow: hidden; z-index: 2">
+<div class="track" style="display: flex; height: 100%; transform: translateX({{trackX}})">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="3">
+<article style="flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 0 64px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center">
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 26px">
+<dl class="hud" style="margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; font-size: 12px; transform: rotate(-1.2deg)">
+<dt style="color: rgba(236,233,225,.6)">[ROLE]</dt><dd style="margin: 0">{{s.role}}</dd>
+<dt style="color: rgba(236,233,225,.6)">[STACK]</dt><dd style="margin: 0">{{s.stack}}</dd>
+</dl>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 54px); line-height: 1; letter-spacing: -0.02em">{{s.head}}</h2>
+<p class="hud" style="margin: 0; max-width: 440px; font-size: 12.5px; line-height: 1.5; text-transform: uppercase">{{s.body}}</p>
+<a class="hud" href="{{s.url}}" style="font-size: 12px">VISIT LIVE SITE [↗]</a>
+</div>
+<div style="grid-column: 7 / span 6; perspective: 1400px">
+<div style="transform: rotateY(-16deg) rotateX(4deg); box-shadow: 0 40px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.1)">
+<sc-if value="{{s.isImg}}" hint-placeholder-val="{{ true }}"><img src="{{s.img}}" alt="{{s.alt}}" style="display: block; width: 100%; aspect-ratio: 1568 / 751; object-fit: cover; filter: contrast(1.05) brightness(.9)"></sc-if>
+<sc-if value="{{s.isLab}}" hint-placeholder-val="{{ false }}"><canvas ref="{{cvRef}}" role="img" aria-label="Planet B's live generative background" style="display: block; width: 100%; aspect-ratio: 1568 / 751"></canvas></sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+<div class="hud" style="position: absolute; left: 64px; right: 64px; bottom: 104px; display: flex; align-items: center; gap: 18px; font-size: 12px; z-index: 3">
+<button onClick="{{prev}}" class="hb" style="all: unset; cursor: pointer; padding: 6px 8px">◄ PREV</button>
+<span style="letter-spacing: 2px">{{ticks}}</span>
+<span style="flex: 1; border-top: 1px dashed rgba(236,233,225,.45)"></span>
+<span>{{slideNo}} / 04</span>
+<button onClick="{{next}}" class="hb" style="all: unset; cursor: pointer; padding: 6px 8px">NEXT ►</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isStudio}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 140px 64px 120px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center; z-index: 2">
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 28px">
+<p class="hud" style="margin: 0; font-size: 12px; color: rgba(236,233,225,.62)">[PROFILE] MAAYAN MARCIANO · FULL-STACK ENGINEER · TEL AVIV</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 70px); line-height: .95; letter-spacing: -0.025em">A developer who sweats the details, from the schema to the last pixel.</h2>
+<p class="hud" style="margin: 0; max-width: 480px; font-size: 12.5px; line-height: 1.55; text-transform: uppercase">I design and ship products end to end: interfaces, APIs, databases and the AI layer on top. I build my own product, Hibo, and through ciano.webs I build for clients.</p>
+<dl class="hud" style="margin: 0; display: flex; gap: 44px">
+<div><dd style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 44px; line-height: 1">10+</dd><dt style="font-size: 11px; color: rgba(236,233,225,.62); margin-top: 4px">PROJECTS DELIVERED</dt></div>
+<div><dd style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 44px; line-height: 1">2+</dd><dt style="font-size: 11px; color: rgba(236,233,225,.62); margin-top: 4px">YEARS BUILDING</dt></div>
+<div><dd style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 44px; line-height: 1">100%</dd><dt style="font-size: 11px; color: rgba(236,233,225,.62); margin-top: 4px">CUSTOM BUILT</dt></div>
+</dl>
+</div>
+<div class="hud" style="grid-column: 8 / span 5; font-size: 12.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: 104px 1fr; gap: 10px 14px; border-top: 1px dashed rgba(236,233,225,.45); padding-top: 14px">
+<span style="color: rgba(236,233,225,.6)">[FRONTEND]</span><span>REACT · NEXT.JS · TYPESCRIPT · TAILWIND · FRAMER MOTION · WEBGL</span>
+<span style="color: rgba(236,233,225,.6)">[BACKEND]</span><span>NODE.JS · NESTJS · EXPRESS · REST APIS · JWT AUTH</span>
+<span style="color: rgba(236,233,225,.6)">[DATA]</span><span>POSTGRESQL · PRISMA · REDIS · MONGODB · SUPABASE</span>
+<span style="color: rgba(236,233,225,.6)">[AI]</span><span>CLAUDE API · TOOL USE · AGENTS · EVALS</span>
+<span style="color: rgba(236,233,225,.6)">[SHIP]</span><span>VERCEL · RAILWAY · GITHUB ACTIONS · CLOUDINARY · SHOPIFY</span>
+</div>
+<div style="display: grid; grid-template-columns: 104px 1fr; gap: 6px 14px; border-top: 1px dashed rgba(236,233,225,.45); padding-top: 14px">
+<span style="color: rgba(236,233,225,.6)">[STUDIO]</span><span>FULL-STACK PLATFORMS · CUSTOM WEBSITES · LANDING PAGES · SHOPIFY &amp; E-COMMERCE</span>
+</div>
+<div style="display: flex; gap: 24px"><a href="https://wa.me/972509127255">WHATSAPP [↗]</a><a href="https://www.linkedin.com/in/maayan-marciano/">LINKEDIN [↗]</a></div>
+</div>
+</div>
+</sc-if>
+
+<footer class="hud" style="position: absolute; left: 64px; right: 64px; bottom: 40px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 13px; z-index: 3">
+<span style="padding: 6px 0">{{clock}} IST</span>
+<button onClick="{{toggleBw}}" style="all: unset; cursor: pointer; padding: 6px 0">B&amp;W [{{bwLabel}}]</button>
+<span style="justify-self: center; padding: 6px 0; color: rgba(236,233,225,.62)">{{hint}}</span>
+<span style="justify-self: end; padding: 6px 0">SOURCE: TLV</span>
+<a href="https://wa.me/972509127255" style="justify-self: end; padding: 6px 0">WHATSAPP</a>
+</footer>
+
+<div class="scan" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 4"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 4; box-shadow: inset 0 0 90px 30px rgba(0,0,0,.75); border-radius: inherit"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const FRAG = `precision mediump float;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float a;uniform float sd;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21)+sd);p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(h(i),h(i+vec2(1,0)),u.x)+(h(i+vec2(0,1))-h(i))*u.y*(1.-u.x)+(h(i+vec2(1,1))-h(i+vec2(1,0)))*u.x*u.y;}
+float fb(vec2 p){float v=0.,w=.5;for(int i=0;i<3;i++){v+=w*n(p);p*=2.02;w*=.5;}return v;}
+vec3 pal(float x){vec3 c0=vec3(.91,.79,.85),c1=vec3(.74,.72,.91),c2=vec3(.56,.65,.89),c3=vec3(.44,.56,.84),c4=vec3(.58,.66,.90),c5=vec3(.58,.85,.83),c6=vec3(.80,.56,.78),c7=vec3(.95,.93,.91);float s=fract(x)*8.;vec3 c=c0;c=mix(c,c1,clamp(s,0.,1.));c=mix(c,c2,clamp(s-1.,0.,1.));c=mix(c,c3,clamp(s-2.,0.,1.));c=mix(c,c4,clamp(s-3.,0.,1.));c=mix(c,c2,clamp(s-4.,0.,1.));c=mix(c,c5,clamp(s-5.,0.,1.));c=mix(c,c6,clamp(s-6.,0.,1.));c=mix(c,c7,clamp(s-7.,0.,1.));return c;}
+void main(){vec2 uv=gl_FragCoord.xy/r;float as=r.x/r.y;vec2 p=(uv-.5)*vec2(as,1.)*3.2;
+float d=length(uv*vec2(as,1.)-m*vec2(as,1.));float inf=exp(-d*d*5.)*a;float tt=t*.045+inf*.5;
+vec2 w=vec2(fb(p+tt),fb(p-tt+4.2));float nn=fb(p+w*1.5+tt*.3);
+float r1=sin((p.x+p.y+nn*3.2+tt*2.2)*22.)*.5+.5;float r2=sin((p.x*1.3-p.y+nn*2.4-tt*1.7)*30.)*.5+.5;
+float fl=mix(nn,max(r1*.75,r2*.6),.32);vec3 b=pal(fl*.8+tt*.06);vec3 pp=pal(fl*.8+tt*.06+.5);b=mix(b,pp,inf*.45);
+b+=smoothstep(.96,1.,n(p*26.-tt*6.))*.3;b+=(h(gl_FragCoord.xy+sd*7.)-.5)*.035;gl_FragColor=vec4(b,1.);}`;
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { t: 0, view: 'home', active: 0, slide: 0, bw: false };
+    this.mouse = { x: .5, y: .5, a: 0 };
+    this.lastWheel = 0;
+    this.cvRef = (el) => { if (el && el !== this.cv) { this.cv = el; this.startGL(); } };
+  }
+  startGL() {
+    cancelAnimationFrame(this.raf);
+    const c = this.cv, gl = c.getContext('webgl', { antialias: false });
+    if (!gl) return;
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const q = gl.getAttribLocation(pr, 'q'); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
+    const U = (k) => gl.getUniformLocation(pr, k);
+    const u = { r: U('r'), t: U('t'), m: U('m'), a: U('a'), sd: U('sd') };
+    gl.uniform1f(u.sd, Math.random() * 1000);
+    const t0 = performance.now();
+    const loop = (now) => {
+      this.raf = requestAnimationFrame(loop);
+      if (this.state.view !== 'work' || this.state.slide !== 3) return;
+      const w = c.clientWidth, hh = c.clientHeight;
+      if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; gl.viewport(0, 0, w, hh); }
+      this.mouse.a += ((this.mouse.on ? 1 : 0) - this.mouse.a) * .05;
+      gl.uniform2f(u.r, w, hh); gl.uniform1f(u.t, (now - t0) / 1000);
+      gl.uniform2f(u.m, this.mouse.x, this.mouse.y); gl.uniform1f(u.a, this.mouse.a);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentDidMount() { this.iv = setInterval(() => this.setState({ t: this.state.t + 1 }), 1000); }
+  componentWillUnmount() { clearInterval(this.iv); cancelAnimationFrame(this.raf); }
+  renderVals() {
+    const S = this.state, pad = (n) => String(n).padStart(2, '0');
+    const tlv = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' }));
+    const covers = [
+      { no: '01', kind: 'PRODUCT', title: 'Hibo', year: '2026', bg: '#0F3B33', ink: '#CFE7DF', img: '/_blob/569f7d0c4e6d94ee42472a75243b28ab', pos: '50% 20%', line: 'Founded and built: a two-sided reservation platform for restaurants and bars', slide: 0 },
+      { no: '02', kind: 'CLIENT', title: 'Norish', year: '2025', bg: '#141312', ink: '#EFE3C2', img: '/_blob/b13bf8f7436d61c2e9ae5844e092b46a', pos: '50% 50%', line: 'Home for local culture: site and admin for a Tel Aviv coffee house', slide: 1 },
+      { no: '03', kind: 'CLIENT', title: 'Zaid & Peled', year: '2026', bg: '#0E1631', ink: '#9CC3EC', img: '/_blob/471d8fe69b4fd183d2778708396c9af8', pos: '30% 50%', line: 'A calm landing page with a living globe, for a strategic partnerships firm', slide: 2 },
+      { no: 'LAB', kind: 'EXPERIMENT', title: 'Planet B', year: '2025', bg: '#ECE9E1', ink: '#1B1B1A', iri: true, line: 'Lab: the generative background I wrote for an electronic music community', slide: 3 }
+    ];
+    const N = covers.length;
+    const items = covers.map((c, i) => {
+      let d = i - S.active; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+      const ad = Math.abs(d);
+      return { ...c, isImg: !c.iri, isIri: !!c.iri, aria: 'Open ' + c.title,
+        transform: `translateX(${d * 330}px) translateY(${ad * ad * 34}px) translateZ(${-ad * 220}px) rotateY(${-d * 24}deg) rotateZ(${d * 9}deg)`,
+        filter: ad === 0 ? 'none' : `brightness(${ad > 1 ? .28 : .5})`, z: 10 - ad,
+        pick: () => {
+          if (d !== 0) return this.setState({ active: i });
+          this.setState({ view: 'work', slide: c.slide });
+        } };
+    });
+    const slides = [
+      { role: 'Founder & lead engineer', stack: '3× Next.js · NestJS · Postgres · Redis', head: 'Founded and built a two-sided reservation platform.', body: 'Diners search and book a table. Businesses run their night from a dashboard. The team runs the platform from an admin panel. One monorepo, a shared UI kit and shared types across three apps and one API.', url: 'https://hibo.co.il', img: covers[0].img, alt: 'Hibo home page: search for a table by place, date, time and party size' },
+      { role: 'Design & full-stack build', stack: 'React · Express · MongoDB · Cloudinary', head: 'A home for local culture, online.', body: 'An artistic site for one of Tel Aviv’s best-known coffee houses: gallery, events, editions and table bookings, with a separate admin dashboard and JWT auth to run it all.', url: 'https://www.norish.co.il', img: covers[1].img, alt: 'Norish home page: dark textured wall with the cream NORISH wordmark' },
+      { role: 'Design & build', stack: 'Next.js · Tailwind · Canvas · shadcn/ui', head: 'Quiet, institutional, and a globe that never stops turning.', body: 'A one-page site for a strategic partnerships firm. A hand-built canvas globe with travelling arcs, glass panels over deep navy, and motion that respects reduced-motion settings.', url: 'https://www.zaidpeled.com', img: covers[2].img, alt: 'Zaid and Peled hero: Connecting People. Bridging Markets. over a navy globe' },
+      { role: 'Lab · experiment', stack: 'WebGL · GLSL · React · Framer Motion', head: 'Planet B: a liquid that leans toward your cursor.', body: 'The generative background I wrote for an electronic music community. Domain-warped noise, thin-film colour fringes and a soft pull toward the pointer. Running live on the right: move your mouse over it.', url: 'https://planetbcom.vercel.app/home', lab: true }
+    ].map((s) => ({ ...s, isImg: !s.lab, isLab: !!s.lab }));
+    const go = (v) => () => this.setState({ view: v });
+    const step = (k) => () => this.setState({ slide: (S.slide + k + 4) % 4 });
+    return {
+      cvRef: this.cvRef,
+      timecode: '00:' + pad(Math.floor(S.t / 60) % 60) + ':' + pad(S.t % 60),
+      clock: pad(tlv.getHours()) + ':' + pad(tlv.getMinutes()),
+      channelLabel: S.view === 'home' ? '01' : S.view === 'work' ? '02' : '03',
+      isHome: S.view === 'home', isWork: S.view === 'work', isStudio: S.view === 'studio',
+      covers: items, active: covers[S.active], slides,
+      trackX: `${-S.slide * 100}%`, slideNo: pad(S.slide + 1),
+      ticks: '|'.repeat(6 + S.slide * 10),
+      screenFilter: S.bw ? 'grayscale(1) contrast(1.1)' : 'none', bwLabel: S.bw ? 'ON' : 'OFF',
+      hint: S.view === 'home' ? '← → TO BROWSE · ENTER TO PLAY' : S.view === 'work' ? 'SCROLL TO ADVANCE' : 'PROFILE',
+      goHome: go('home'), goWork: go('work'), goStudio: go('studio'),
+      prev: step(-1), next: step(1),
+      toggleBw: () => this.setState({ bw: !S.bw }),
+      onMove: (e) => { if (!this.cv || !this.cv.isConnected) return; const r = this.cv.getBoundingClientRect(); this.mouse.x = (e.clientX - r.left) / r.width; this.mouse.y = 1 - (e.clientY - r.top) / r.height; this.mouse.on = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; },
+      onWheel: (e) => {
+        if (S.view !== 'work') return; const now = Date.now(); if (now - this.lastWheel < 900) return;
+        const v = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(v) < 8) return;
+        this.lastWheel = now; this.setState({ slide: Math.min(3, Math.max(0, S.slide + (v > 0 ? 1 : -1))) });
+      },
+      onKey: (e) => {
+        const k = e.key;
+        if (S.view === 'home') {
+          if (k === 'ArrowRight') this.setState({ active: (S.active + 1) % N });
+          if (k === 'ArrowLeft') this.setState({ active: (S.active - 1 + N) % N });
+          if (k === 'Enter') items[S.active].pick();
+        } else if (S.view === 'work') {
+          if (k === 'ArrowRight') step(1)(); if (k === 'ArrowLeft') step(-1)(); if (k === 'Escape') go('home')();
+        }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
