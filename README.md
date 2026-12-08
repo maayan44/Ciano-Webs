@@ -5,7 +5,7 @@ Five full-screen scenes inside an inset frame: Opening, Work, The developer,
 Services, Contact. The Work scene shows each project's **live site** in an
 angled browser screen.
 
-Live site: https://ciano-webs.vercel.app
+Live site: https://cianowebs.dev
 
 ## Stack
 
@@ -47,5 +47,5 @@ Requires Node 20.19+ or 22.13+.
 
 1. Add an entry to `projects` in `src/content/site.ts` and a 1568×751 screenshot in `public/shots/`.
 2. Add its origin to `frame-src` in `vercel.json`.
-3. Make sure the site allows being framed: no `X-Frame-Options: DENY`, and if it sends `frame-ancestors`, include `https://ciano-webs.vercel.app`.
+3. Make sure the site allows being framed: no `X-Frame-Options: DENY`, and if it sends `frame-ancestors`, include `https://cianowebs.dev`.
    Check with `curl -sI <url> | grep -i -E "frame|content-security"`.
