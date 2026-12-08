@@ -40,7 +40,7 @@ export function Opening({ tick, onOpen, fill = false }: Props) {
         } as CSSProperties
       }
     >
-      <h1 className="m-0 w-[90%] text-center font-mono text-[11px] font-normal tracking-[.12em] text-white/80">{opening.kicker}</h1>
+      <h1 className="sr-only">{opening.kicker}</h1>
 
       <ul
         aria-label="Projects"
